@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thari Looks: as roupas dos vídeos</title>
+<meta name="description" content="Encontre pelo número o look que você viu no TikTok @thari.looks.">
+<meta property="og:title" content="Thari Looks"><meta property="og:description" content="As roupas dos vídeos do @thari.looks, com link direto.">
+<meta name="theme-color" content="#fcf0ec">
+<link rel="icon" href="img/thari.jpg">
+<style>
+:root{--rosa:#fcf0ec;--verde:#184230;--tinta:#2b2422;--suave:#6f605b}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--rosa)}
+header{max-width:1000px;margin:auto;padding:24px 16px 18px;display:grid;grid-template-columns:72px 1fr;gap:0 16px;align-items:center}
+header img{border-radius:50%;width:72px;height:72px}
+h1{font:700 30px/1.1 Georgia,serif;color:var(--verde)}
+header p{color:var(--suave)}
+form{grid-column:1/-1;margin-top:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;max-width:420px;font:inherit;font-size:18px;padding:13px 16px;border:1.5px solid var(--verde);border-radius:10px;background:#fff;color:inherit}
+#vazio{padding:0 16px;max-width:1000px;margin:auto}
+ul{list-style:none;max-width:1000px;margin:auto;padding:0 16px 32px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px 14px}
+@media(min-width:760px){ul{grid-template-columns:repeat(4,1fr)}}
+.look a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.foto{position:relative}.foto img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.foto b{position:absolute;left:8px;top:8px;background:var(--rosa);color:var(--verde);font:700 16px Georgia,serif;padding:5px 10px;border-radius:7px}
+h2{font-size:16px;line-height:1.3;margin-top:10px}
+.preco strong{font-size:20px}.preco span{color:#a3243b;font-weight:600;white-space:nowrap}
+.nota{font-size:13px;color:var(--suave);margin-bottom:10px}
+.botao{margin-top:auto;background:var(--verde);color:#fff;text-align:center;font-weight:600;padding:12px 6px;border-radius:9px}
+a:hover .botao{background:#23604a}a:focus-visible,input:focus-visible{outline:3px solid #d58a7c;outline-offset:3px}
+footer{max-width:1000px;margin:auto;padding:0 16px 40px;font-size:14px;color:var(--suave)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="img/thari.jpg" alt="" width="72" height="72"><div><h1>Thari Looks</h1><p>As roupas dos vídeos</p></div>
+<form onsubmit="return false"><label for="b">Qual o número do look?</label><input id="b" type="search" inputmode="search" placeholder="Ex.: 03 ou vestido" autocomplete="off"></form></header>
+<p id="vazio" hidden>Nenhum look encontrado. Confira o número que aparece no vídeo.</p>
+<main><ul>
+<li class="look" id="look-01" data-n="1">
+<a href="https://s.shopee.com.br/8AYRNhmtJy" rel="sponsored noopener" target="_blank">
+<div class="foto"><img src="img/01.jpg" alt="Vestido midi verde estampado" width="720" height="960" loading="lazy"><b>Look 01</b></div>
+<h2>Vestido midi verde estampado</h2>
+<p class="preco"><strong>R$ 59,90</strong> <span>52% OFF</span></p>
+<p class="nota">Nota 4,9 na Shopee, preço visto em 15/12</p>
+<span class="botao">Comprar na Shopee</span></a></li>
+</ul></main>
+<footer><p>Links de afiliado: se você comprar por aqui, o canal pode receber comissão, sem custo extra para você. Preços e estoque mudam, confira na Shopee antes de comprar. Os vídeos do canal são feitos com IA; as fotos desta página são as dos anúncios.</p></footer>
+<script>
+const b=document.getElementById('b'),L=[...document.querySelectorAll('.look')],s=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+b.oninput=()=>{const q=s(b.value).replace('look','').trim();let n=0;for(const l of L){const ok=!q||(/^\d+$/.test(q)?+l.dataset.n===+q:s(l.querySelector('h2').textContent).includes(q));l.hidden=!ok;n+=ok}document.getElementById('vazio').hidden=n>0};
+</script>
+</body>
+</html>
